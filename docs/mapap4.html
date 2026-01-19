@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMap Interactiva - Práctica 4</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        /* Eliminamos márgenes y fijamos el color de fondo tipo 'océano' */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #aad3df; 
+        }
+        #map { 
+            width: 100%; 
+            height: 100vh; 
+        }
+
+        /* Estilo para que la tabla del popup se vea limpia */
+        .leaflet-popup-content {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script>
+    // 1. Configuración del Mapa: 
+    var map = L.map('map', {
+        minZoom: 5,
+        maxBounds: [[-85, -180], [85, 180]],
+        maxBoundsViscosity: 1.0
+    }).setView([40, -3], 3); // Vista inicial aproximada
+
+    // 2. Capa Base (OpenStreetMap) con noWrap para evitar repetición lateral
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        noWrap: true
+    }).addTo(map);
+
+    // 3. Estilo de los polígonos (Azul con transparencia)
+    var estiloCapa = {
+        "color": "#1e3a5f",      // Borde azul oscuro
+        "weight": 2,             // Grosor borde
+        "fillColor": "#3498db",  // Relleno azul claro
+        "fillOpacity": 0.5       // Transparencia al 50%
+    };
+
+    // 4. Carga de datos GeoJSON
+    fetch('./ZONAS_VALIDAS.json')
+        .then(response => {
+            if (!response.ok) throw new Error("Archivo JSON no encontrado");
+            return response.json();
+        })
+        .then(data => {
+            var geojsonLayer = L.geoJSON(data, {
+                style: estiloCapa,
+                onEachFeature: function (feature, layer) {
+                    // Generar popup dinámico con todos los datos del JSON
+                    let popupContent = "<strong>DATOS DE LA ZONA</strong><br><hr>";
+                    if (feature.properties) {
+                        for (let key in feature.properties) {
+                            popupContent += `<strong>${key}:</strong> ${feature.properties[key]}<br>`;
+                        }
+                    }
+                    layer.bindPopup(popupContent);
+
+                    // Efecto de resaltado al pasar el ratón
+                    layer.on('mouseover', function () {
+                        this.setStyle({ fillOpacity: 0.8, weight: 3 });
+                    });
+                    layer.on('mouseout', function () {
+                        geojsonLayer.resetStyle(this);
+                    });
+                }
+            }).addTo(map);
+
+            // 5. AJUSTE DE CÁMARA AUTOMÁTICO
+            // Esto quita el zoom innecesario y centra toda la información
+            if (data.features && data.features.length > 0) {
+                map.fitBounds(geojsonLayer.getBounds(), {
+                    padding: [100, 100], // Margen de seguridad para ver todo de lejos
+                    maxZoom: 7           // Evita que se acerque demasiado si los datos son pequeños
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Error cargando el mapa:', error);
+        });
+</script>
+</body>
+</html>

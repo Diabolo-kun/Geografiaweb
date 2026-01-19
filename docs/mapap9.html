@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Mapa de Índices SAVI y EVI</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body, html, #map { 
+            height: 100%; 
+            margin: 0; 
+            padding: 0; 
+            background: #f4f4f4; 
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. Coordenadas de tus imágenes (Tous)
+        const imageBounds = [
+            [38.8, -0.4],  // SW
+            [39.0, -0.15]  // NE
+        ];
+
+        // 2. Inicializar el mapa 
+        // Eliminamos maxBounds de aquí para que NO bloquee la visión de los alrededores
+        var map = L.map('map', {
+            minZoom: 8
+        });
+
+        // 3. Capa base con noWrap para evitar que el mundo se repita lateralmente
+        var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap',
+            noWrap: true
+        }).addTo(map);
+
+        // 4. Configuración de las capas de imagen (PNGs)
+        var saviLayer = L.imageOverlay('../img/savi.png', imageBounds, {
+            opacity: 0.8,
+            interactive: true
+        });
+
+        var eviLayer = L.imageOverlay('../img/evi.png', imageBounds, {
+            opacity: 0.8,
+            interactive: true
+        });
+
+        // Activar SAVI por defecto
+        saviLayer.addTo(map);
+
+        // 5. ZOOM INICIAL FORZADO
+        // fitBounds hace el zoom automático a las coordenadas de las fotos
+        map.fitBounds(imageBounds);
+
+        // Refuerzo para asegurar que el zoom funcione al cargar el iframe
+        setTimeout(function () {
+            map.invalidateSize();
+            map.fitBounds(imageBounds);
+        }, 300);
+
+        // 6. Control de capas (Selector arriba a la derecha)
+        var overlayMaps = {
+            "Índice SAVI": saviLayer,
+            "Índice EVI": eviLayer
+        };
+
+        // Ponemos null en el primer parámetro para no cambiar el mapa base (OSM)
+        L.control.layers(null, overlayMaps, {collapsed: false}).addTo(map);
+    </script>
+</body>
+</html>

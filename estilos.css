@@ -1,0 +1,200 @@
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+   ========================================= */
+:root {
+    --primary-color: #1e3a5f;
+    --accent-color: #007bff;
+    --bg-color: #f4f7f9;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --error-color: #dc3545;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. CABECERA
+   ========================================= */
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 { 
+    margin: 0; 
+    font-size: 2.2rem;
+}
+
+.subtitle { 
+    opacity: 0.9; 
+    font-style: italic; 
+    margin-top: 10px;
+    display: block;
+}
+
+/* =========================================
+   3. NAVEGACIÓN (TABS) - RESPONSIVE
+   ========================================= */
+.tabs-container {
+    background: #fff;
+    border-bottom: 2px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Para nombres largos */
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5px 10px;
+}
+
+.tab-link {
+    padding: 12px 18px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #666;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap; /* Evita rotura de palabras */
+}
+
+.tab-link:hover {
+    color: var(--accent-color);
+    background: #f8f9fa;
+}
+
+.tab-link.active {
+    color: var(--accent-color);
+    border-bottom: 3px solid var(--accent-color);
+    background: #eef7ff;
+}
+
+/* =========================================
+   4. CONTENIDO PRINCIPAL
+   ========================================= */
+.content-wrapper {
+    max-width: 1300px; /* Ancho amplio para visualización paralela */
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.tab-content {
+    display: none;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* =========================================
+   5. CONTENEDOR PDFs (LADO A LADO)
+   ========================================= */
+.pdf-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.pdf-container iframe {
+    flex: 1;
+    min-width: 0;
+    height: 75vh; /* 75% de la altura de la ventana */
+    border: 1px solid #ddd;
+    margin-top: 0;
+}
+
+/* =========================================
+   6. MULTIMEDIA GENERAL (IFRAMES / IMÁGENES)
+   ========================================= */
+iframe, img {
+    width: 100%;
+    height: 75vh; /* Proporción responsive respecto al monitor */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 20px;
+    background-color: #fff;
+    display: block;
+}
+
+img {
+    object-fit: contain; /* No deforma la imagen */
+    background-color: #f0f0f0;
+}
+
+/* =========================================
+   7. MENSAJES DE ERROR
+   ========================================= */
+.error-message {
+    background: #fff5f5;
+    border: 2px dashed var(--error-color);
+    color: var(--error-color);
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* =========================================
+   8. ANIMACIONES Y MEDIA QUERIES
+   ========================================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tablet / Pantallas Medianas */
+@media (max-width: 1024px) {
+    .pdf-container iframe, iframe, img {
+        height: 60vh;
+    }
+}
+
+/* Móvil */
+@media (max-width: 800px) {
+    .pdf-container {
+        flex-direction: column; /* Apilado vertical */
+    }
+    
+    .pdf-container iframe, iframe, img {
+        height: 500px;
+    }
+
+    .tab-link { 
+        padding: 10px; 
+        font-size: 0.75rem; 
+        flex-grow: 1; 
+    }
+    
+    header h1 { font-size: 1.5rem; }
+}

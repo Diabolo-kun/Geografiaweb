@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Digital | WebMapping</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Portafolio Digital: WebMapping</h1>
+        <p class="subtitle">Evidencias de aprendizaje - Tecnologías de la Información Geográfica</p>
+        <p><strong>Autor:</strong> Manuel Perez Garcia</p>
+    </header>
+
+    <nav class="tabs-container">
+        <div class="tabs">
+            <button class="tab-link active" onclick="openTab(event, 'inicio')">Inicio</button>
+            <button class="tab-link" onclick="openTab(event, 'p1')">Captura TIG</button>
+            <button class="tab-link" onclick="openTab(event, 'p3')">Mapas Climáticos</button>
+            <button class="tab-link" onclick="openTab(event, 'p4')">Zonas Válidas</button>
+            <button class="tab-link" onclick="openTab(event, 'p5')">Severidad</button>
+            <button class="tab-link" onclick="openTab(event, 'p7')">Rendimiento</button>
+            <button class="tab-link" onclick="openTab(event, 'p8')">WebMapping Madrid</button>
+            <button class="tab-link" onclick="openTab(event, 'p9')">Índices SAVI/EVI</button>
+            <button class="tab-link" onclick="openTab(event, 'p10')">Evolución Vegetación</button>
+        </div>
+    </nav>
+
+    <main class="content-wrapper">
+        <div id="inicio" class="tab-content active">
+            <h2>Introducción</h2>
+            <p>Bienvenido al portafolio digital de la asignatura. En este espacio se presentan los resultados técnicos y
+                cartográficos obtenidos mediante diversas herramientas de WebMapping y TIG.</p>
+            <p>Utiliza el menú superior para navegar entre las distintas prácticas realizadas.</p>
+        </div>
+
+        <div id="p1" class="tab-content">
+            <h2>Captura de pantalla TIG</h2>
+            <img src="img/P1.png" alt="Captura P1"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+
+            <div class="error-message" style="display:none;">
+                No se ha podido cargar la captura P1.png. <br>
+                Asegúrate de que el archivo esté en la carpeta /img y se llame exactamente P1.png
+            </div>
+        </div>
+
+        <div id="p3" class="tab-content">
+            <h2>Mapas de Temperaturas y Precipitaciones</h2>
+            <div class="pdf-container">
+                <iframe src="docs/Estaciones.pdf#toolbar=1&navpanes=0&scrollbar=1"></iframe>
+                <iframe src="docs/mapa.pdf#toolbar=1&navpanes=0&scrollbar=1"></iframe>
+            </div>
+        </div>
+
+        <div id="p4" class="tab-content">
+            <h2>Capa Zonas Válidas (WebMap)</h2>
+            <iframe src="docs/mapap4.html"></iframe>
+        </div>
+
+        <div id="p5" class="tab-content">
+            <h2>Práctica 5: Severidad del Incendio</h2>
+            <iframe src="docs/mapap5.html" style="width:100%; height:600px; border:none;"></iframe>
+        </div>
+
+        <div id="p7" class="tab-content">
+            <h2>Práctica 7: Resultados y Rendimiento</h2>
+
+            <div style="display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
+
+                <div style="flex: 1; min-width: 320px;">
+                    <iframe src="docs/p7tabla.html" style="width: 100%; height: 400px; border: none;"
+                        title="Tabla de resultados">
+                    </iframe>
+                </div>
+
+                <div style="flex: 1; min-width: 320px; text-align: center;">
+                    <img src="img/rendimiento.jpg" alt="Gráfica de rendimiento"
+                        style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #ddd;">
+                </div>
+
+            </div>
+        </div>
+
+        <div id="p8" class="tab-content">
+            <h2>Práctica 8: Contenedores y Accidentes Madrid</h2>
+    
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+        
+                <div style="flex: 1; min-width: 450px;">
+                    <h3 style="text-align: center;">Accidentes Madrid</h3>
+                    <iframe src="docs/Accidentes_Madrid.html" 
+                            style="width: 100%; height: 500px; border: 1px solid #ccc; border-radius: 8px;" 
+                            title="Mapa de Accidentes Madrid">
+                    </iframe>
+                </div>
+
+                <div style="flex: 1; min-width: 450px;">
+                    <h3 style="text-align: center;">Contenedores</h3>
+                    <iframe src="docs/contenedores.html" 
+                            style="width: 100%; height: 500px; border: 1px solid #ccc; border-radius: 8px;" 
+                            title="Mapa de Contenedores">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="p9" class="tab-content">
+    <h2>Práctica 9: Índices de Vegetación (SAVI y EVI)</h2>
+    <div style="width: 100%; height: 600px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+        <iframe src="docs/mapap9.html" 
+                style="width: 100%; height: 100%; border: none;" 
+                title="Mapa Índices">
+        </iframe>
+    </div>
+</div>
+
+        <div id="p10" class="tab-content">
+    <h2>Práctica 10: Índice Vegetación</h2>
+    
+    <div style="width: 100%; height: 600px; overflow: hidden; border-radius: 8px; border: 1px solid #ccc;">
+        <iframe src="docs/vegetacion.html" 
+                style="width: 100%; height: 100%; border: none;" 
+                title="Mapa de Índice de Vegetación">
+        </iframe>
+    </div>
+
+    </div>
+    </main>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+
+</body>
+
+</html>
+
